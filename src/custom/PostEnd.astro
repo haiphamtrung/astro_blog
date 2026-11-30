@@ -1,0 +1,14 @@
+---
+// Rendered on each post page, after the share links and before the
+// previous/next links. Comments live here as a Svelte 5 island.
+import type { CollectionEntry } from "astro:content";
+import Comments from "@/components/Comments.svelte";
+import { getPostSlug } from "@/utils/getPostPaths";
+
+let { post } = Astro.props as { post?: CollectionEntry<"posts"> };
+---
+
+{post && (
+  <Comments client:visible postSlug={getPostSlug(post.id, post.filePath)} />
+)}
+

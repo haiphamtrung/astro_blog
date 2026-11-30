@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: your-username/astro_blog
+  branch: main
+
+media_libraries:
+  cloudflare_r2:
+    # R2 API token Access Key ID (64 hex chars) — safe to commit.
+    # Create: Cloudflare Dashboard > R2 > Manage R2 API Tokens > Object Read & Write.
+    # The Secret Access Key is entered once in the CMS UI (browser local storage).
+    access_key_id: REPLACE_WITH_R2_ACCESS_KEY_ID
+    bucket: astro-blog-media
+    account_id: REPLACE_WITH_CLOUDFLARE_ACCOUNT_ID
+    # Enable "Public Development URL" in R2 Dashboard > bucket > Settings, then paste here.
+    public_url: https://pub-REPLACE_HASH.r2.dev
+    prefix: blog/
+
+collections:
+  - name: posts
+    label: Posts
+    label_singular: Post
+    folder: src/content/posts
+    create: true
+    summary: "{{title}} — {{pubDatetime}}"
+    sort: "-pubDatetime"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Description, name: description, widget: string }
+      - { label: "Publish date", name: pubDatetime, widget: datetime }
+      - { label: Author, name: author, widget: string, default: "Hai" }
+      - {
+          label: Status,
+          name: status,
+          widget: select,
+          options: [{ label: Published, value: published }, { label: Draft, value: draft }],
+          default: published,
+        }
+      - { label: Tags, name: tags, widget: list, allow_add: true, default: ["others"] }
+      - { label: Featured, name: featured, widget: boolean, default: false }
+      - { label: Body, name: body, widget: markdown }
+  - name: pages
+    label: Pages
+    label_singular: Page
+    folder: src/content/pages
+    create: true
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Description, name: description, widget: string }
+      - { label: Body, name: body, widget: markdown }

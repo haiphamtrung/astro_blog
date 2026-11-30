@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/workers-types/schema.json",
+  "name": "astro-blog",
+  "compatibility_date": "2025-12-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "astro-blog",
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID"
+    }
+  ]
+}
