@@ -5,7 +5,7 @@ type CommentEnv = { DB: D1Database };
 type PagesContext<TEnv> = {
   request: Request;
   env: TEnv;
-  context: { waitUntil(promise: Promise<unknown>): void };
+  waitUntil(promise: Promise<unknown>): void;
 };
 type PagesFunction<TEnv = unknown> = (context: PagesContext<TEnv>) =>
   | Response
@@ -59,7 +59,7 @@ export const onRequestGet: PagesFunction<CommentEnv> = async ({ request, env }) 
   });
 };
 
-export const onRequestPost: PagesFunction<CommentEnv> = async ({ request, env, context }) => {
+export const onRequestPost: PagesFunction<CommentEnv> = async ({ request, env, waitUntil }) => {
   // Honeypot: bots fill hidden fields; humans never see it.
   const body = (await request.json().catch(() => null)) as
     | { slug?: string; nickname?: string; body?: string; website?: string }
@@ -101,7 +101,7 @@ export const onRequestPost: PagesFunction<CommentEnv> = async ({ request, env, c
     .run();
   const inserted = { id: Number(ins.meta.last_row_id) };
 
-  context.waitUntil(
+  waitUntil(
     env.DB.prepare("DELETE FROM kv_counters WHERE expires_at < ?").bind(Date.now()).run(),
   );
 

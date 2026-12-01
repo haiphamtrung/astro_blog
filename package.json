@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "tsc --noEmit -p .astro/tsc/iso-tsconfig.json && astro build && pagefind --site dist && node copy-pagefind.mjs",
+    "build": "tsc --noEmit -p .astro/tsc/iso-tsconfig.json && astro build && pagefind --site dist/client && node copy-pagefind.mjs",
     "check": "astro check",
     "preview": "astro preview",
     "dev:cf": "wrangler pages dev dist --d1=DB@astro-blog-local",
@@ -54,10 +54,5 @@
     "prettier-plugin-astro": "0.14.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "typescript": "^6.0.3"
-  },
-  "pnpm": {
-    "overrides": {
-      "vite": "8.3.8"
-    }
   }
 }
