@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "tsc --noEmit -p .astro/tsc/iso-tsconfig.json && astro build && pagefind --site dist/client && node copy-pagefind.mjs",
+    "build": "astro sync && tsc --noEmit -p .astro/tsc/iso-tsconfig.json && astro build && pagefind --site dist/client && node copy-pagefind.mjs",
     "check": "astro check",
     "preview": "astro preview",
     "dev:cf": "wrangler pages dev dist --d1=DB@astro-blog-local",
